@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语句子语法诊断 · 27 篇全覆盖 · 机考版</title>
+<style>
+:root{
+  --bg:#0f1115;--panel:#171a21;--panel2:#1d2129;--line:#262b36;
+  --tx:#e8ebf1;--tx2:#9aa4b2;--tx3:#6b7480;
+  --acc:#4c8dff;--acc-soft:rgba(76,141,255,.14);
+  --ok:#35c46a;--warn:#f5a623;--bad:#ff5c5c;
+  --hl:#ffe066;--hl-tx:#1a1d21;--shadow:0 8px 30px rgba(0,0,0,.45);--r:14px;
+}
+html[data-theme="light"]{
+  --bg:#eceef1;--panel:#fff;--panel2:#f6f7f9;--line:#d9dde3;
+  --tx:#15181d;--tx2:#5b6470;--tx3:#8b939e;
+  --acc:#0b62d6;--acc-soft:rgba(11,98,214,.10);
+  --ok:#1a9c52;--warn:#c47d00;--bad:#d63b3b;
+  --hl:#fff3a3;--hl-tx:#15181d;--shadow:0 6px 24px rgba(20,30,50,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.7;transition:background .25s,color .25s}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit;color:inherit}
+::selection{background:var(--acc-soft)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 130px}
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.hd{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:650;font-size:15px;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--tx3)}
+.spacer{flex:1}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tbtn{padding:6px 11px;border-radius:9px;font-size:12.5px;color:var(--tx2);border:1px solid transparent;transition:.15s;white-space:nowrap}
+.tbtn:hover{background:var(--panel2);color:var(--tx)}
+.tbtn.on{background:var(--acc-soft);color:var(--acc);border-color:color-mix(in srgb,var(--acc) 32%,transparent)}
+.timer{font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;padding:5px 11px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--tx2);white-space:nowrap}
+.timer.warn{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.days{display:flex;gap:8px;margin:20px 0 6px;flex-wrap:wrap}
+.day{flex:1;min-width:170px;text-align:left;padding:12px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);transition:.18s}
+.day:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.day.on{border-color:var(--acc);background:var(--acc-soft)}
+.day b{display:block;font-size:13.5px;font-weight:640}
+.day span{display:block;font-size:11.5px;color:var(--tx3);margin-top:2px}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0}
+.card h3{margin:0 0 8px;font-size:14px;font-weight:650}
+.card p{margin:6px 0;font-size:13.5px;color:var(--tx2)}
+.tagline{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tg{font-size:11.5px;padding:3px 9px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--tx2)}
+.exam{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+@media(max-width:900px){.exam{grid-template-columns:1fr}.qleft{position:static!important}}
+.qleft{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:sticky;top:66px}
+.qright{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qnum{width:32px;height:32px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:none;font-variant-numeric:tabular-nums}
+.qmeta{font-size:11.5px;color:var(--tx3);line-height:1.45}
+.sectag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--tx2)}
+.stem{font-size:16px;line-height:1.9;margin:0 0 6px}
+.stem.cn{font-size:16.5px}
+.seg{display:inline;padding:2px 4px;border-radius:5px;cursor:pointer;border-bottom:2px dashed color-mix(in srgb,var(--tx3) 55%,transparent);transition:.15s}
+.seg:hover{background:var(--panel2)}
+.seg.sel{background:var(--acc-soft);border-bottom-color:var(--acc);color:var(--acc);font-weight:600}
+.hintcn{margin-top:14px;font-size:13.5px;color:var(--tx2);padding-left:12px;border-left:2px solid var(--line)}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.opt{text-align:left;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);font-size:14.5px;transition:.15s;display:flex;gap:11px;align-items:flex-start}
+.opt:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.opt.sel{border-color:var(--acc);background:var(--acc-soft)}
+.opt .ol{width:22px;height:22px;border-radius:6px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:650;flex:none;color:var(--tx2)}
+.opt.sel .ol{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ansline{width:100%;padding:13px 15px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);font-size:15px;outline:none;transition:.15s}
+.ansline:focus{border-color:var(--acc);background:var(--panel)}
+.box{width:100%;min-height:110px;padding:14px 15px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);font-size:15px;line-height:1.85;outline:none;resize:vertical;transition:.15s}
+.box:focus{border-color:var(--acc);background:var(--panel)}
+.wc{display:flex;justify-content:space-between;font-size:11.5px;color:var(--tx3);margin-top:7px}
+.bar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:9px 16px;border-radius:10px;font-size:13px;font-weight:560;border:1px solid var(--line);background:var(--panel2);color:var(--tx2);transition:.15s}
+.btn:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--tx)}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.rev.on{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.fnav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line)}
+.finner{max-width:1180px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px}
+.qgrid{display:flex;gap:5px;flex-wrap:wrap;flex:1;max-height:74px;overflow:auto}
+.qb{width:30px;height:30px;border-radius:8px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--panel2);color:var(--tx3);display:grid;place-items:center;position:relative;transition:.13s;flex:none;font-variant-numeric:tabular-nums}
+.qb:hover{border-color:var(--acc)}
+.qb.done{background:var(--acc-soft);color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.qb.cur{outline:2px solid var(--acc);outline-offset:1px}
+.qb.rv::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--warn);border:1.5px solid var(--bg)}
+.prog{font-size:12px;color:var(--tx3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rep{margin-top:16px}
+.scorehero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.bigscore{font-size:50px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bigscore small{font-size:17px;color:var(--tx3);font-weight:500}
+.herotext{flex:1;min-width:250px}
+.herotext b{font-size:16px;display:block;margin-bottom:6px}
+.herotext p{margin:4px 0;font-size:13.5px;color:var(--tx2)}
+.secttl{font-size:15px;font-weight:650;margin:26px 0 10px;display:flex;align-items:center;gap:9px}
+.secttl::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--acc)}
+table.mx{width:100%;border-collapse:collapse;font-size:13px}
+table.mx th,table.mx td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:center}
+table.mx th{color:var(--tx3);font-weight:560;font-size:12px}
+table.mx td.pn{text-align:left;color:var(--tx)}
+table.mx td.pn span{color:var(--tx3);font-size:11.5px;margin-left:6px}
+.mk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:11px;font-weight:700;color:#fff}
+.mk.g{background:var(--ok)}.mk.y{background:var(--warn)}.mk.r{background:var(--bad)}.mk.n{background:var(--panel2);color:var(--tx3);border:1px solid var(--line)}
+.lay{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.dim{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 14px}
+.dim b{font-size:12.5px;display:block;color:var(--tx2);font-weight:560}
+.dim .dv{font-size:23px;font-weight:680;margin:3px 0;font-variant-numeric:tabular-nums}
+.dimbar{height:5px;border-radius:3px;background:var(--panel2);overflow:hidden;margin-top:6px}
+.dimbar i{display:block;height:100%;border-radius:3px}
+.errs{display:flex;flex-direction:column;gap:7px}
+.errow{display:flex;align-items:center;gap:10px;font-size:13px}
+.errow .el{width:120px;flex:none;color:var(--tx2)}
+.errow .ebar{flex:1;height:9px;border-radius:5px;background:var(--panel2);overflow:hidden}
+.errow .ebar i{display:block;height:100%;background:var(--bad);border-radius:5px}
+.errow .en{font-size:11.5px;color:var(--tx3);width:34px;text-align:right;flex:none}
+.ri{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;margin-bottom:10px}
+.rih{padding:13px 16px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.rih .rst{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;color:#fff}
+.rih .rst.g{background:var(--ok)}.rih .rst.y{background:var(--warn)}.rih .rst.r{background:var(--bad)}
+.rih .rt{flex:1;font-size:13.5px}
+.rih .rs{font-size:11.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.rib{border-top:1px solid var(--line);padding:15px 16px;background:var(--panel2);display:none}
+.ri.open .rib{display:block}
+.kv{font-size:13px;margin:7px 0;line-height:1.8}
+.kv .lb{color:var(--tx3);display:inline-block;min-width:66px;font-size:12px}
+.kv.mine{color:var(--bad)}
+.cp{display:flex;gap:9px;align-items:flex-start;font-size:13px;margin:5px 0;color:var(--tx2)}
+.cp i{width:15px;height:15px;border-radius:4px;flex:none;margin-top:5px;display:grid;place-items:center;font-size:10px;color:#fff;font-style:normal}
+.cp i.y{background:var(--ok)}.cp i.n{background:var(--bad)}
+.why{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--acc-soft);border-left:3px solid var(--acc);font-size:13.5px;line-height:1.85}
+.linkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.notice{padding:12px 16px;border-radius:11px;font-size:13px;margin:12px 0;background:var(--panel2);border:1px dashed var(--line);color:var(--tx2)}
+.hl{background:var(--hl);color:var(--hl-tx);border-radius:3px}
+.floatbtn{position:absolute;z-index:200;display:none;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:4px;box-shadow:var(--shadow)}
+.floatbtn button{padding:5px 10px;font-size:12px;border-radius:6px;color:var(--tx2)}
+.floatbtn button:hover{background:var(--panel2);color:var(--tx)}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none;place-items:center;padding:20px}
+.mask.on{display:grid}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:620px;width:100%;padding:24px;box-shadow:var(--shadow);max-height:82vh;overflow:auto}
+.modal h3{margin:0 0 12px;font-size:16px}
+.modal table{width:100%;border-collapse:collapse;font-size:13px}
+.modal td{padding:7px 6px;border-bottom:1px solid var(--line);color:var(--tx2);vertical-align:top}
+.modal td:first-child{width:110px;color:var(--tx)}
+.modal textarea{width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5;resize:vertical}
+.foot{padding:26px 0 10px;font-size:12px;color:var(--tx3);text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="brand">英语句子语法诊断 · 27 篇全覆盖<small>Day1 识别 · Day2 应用 · Day3 产出 ｜ 题号 01–27 = 篇号</small></div>
+    <div class="spacer"></div>
+    <div class="tools">
+      <div class="timer" id="timer">--:--</div>
+      <button class="tbtn" id="btnTimer">计时</button>
+      <button class="tbtn" id="btnTheme">浅色</button>
+      <button class="tbtn" id="btnData">进度码</button>
+      <button class="tbtn" id="btnHelp">说明</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="days" id="days"></div>
+  <div id="stage"></div>
+  <div class="foot">诊断卷 v2 · 81 题 / 27 篇全覆盖 · 作答自动存本机，可随时中断续做</div>
+</div>
+
+<div class="fnav" id="fnav">
+  <div class="finner">
+    <button class="btn" id="btnPrev">‹</button>
+    <div class="qgrid" id="qgrid"></div>
+    <div class="prog" id="prog"></div>
+    <button class="btn" id="btnNext">›</button>
+    <button class="btn rev" id="btnReview">Review</button>
+    <button class="btn pri" id="btnSubmit">生成诊断</button>
+  </div>
+</div>
+
+<div class="floatbtn" id="floatbtn">
+  <button data-act="hl">Highlight</button>
+  <button data-act="clr">Clear</button>
+</div>
+
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+
+<script>
+/* ===== 27 篇体系（ID 与 Obsidian / learning-workbench 一致） ===== */
+const PARTS={
+ g01:{n:'冠词',g:'词法'},g02:{n:'介词',g:'词法'},g03:{n:'名词',g:'词法'},
+ g04:{n:'代词',g:'词法'},g05:{n:'数词',g:'词法'},g06:{n:'形容词',g:'词法'},
+ g07:{n:'副词',g:'词法'},g08:{n:'连词',g:'词法'},g09:{n:'叹词',g:'词法'},
+ g10:{n:'限定词',g:'词法'},g11:{n:'构词法',g:'词法'},
+ g12:{n:'分类动词',g:'动词'},g13:{n:'时态',g:'动词'},g14:{n:'虚拟语气',g:'动词'},
+ g15:{n:'非谓语动词',g:'动词'},g16:{n:'独立主格',g:'动词'},g17:{n:'助动词和情态动词',g:'动词'},
+ g18:{n:'系动词',g:'动词'},g19:{n:'使役动词',g:'动词'},
+ g20:{n:'从句',g:'句法'},g21:{n:'句子成分和分类',g:'句法'},g22:{n:'被动',g:'句法'},
+ g23:{n:'倒装',g:'句法'},g24:{n:'强调',g:'句法'},g25:{n:'省略',g:'句法'},
+ g26:{n:'主谓一致',g:'句法'},g27:{n:'英文标点',g:'句法'}
+};
+const PIDS=Object.keys(PARTS);
+const ERRS={
+ FORM:'形式错',STRU:'结构错',AGR:'呼应错',COLL:'搭配错',CN:'中式思维',OMIT:'缺失冗余'
+};
+const ERRWHY={
+ FORM:'词形/单复数/拼写',STRU:'句子骨架/语序',AGR:'时态/主谓/指代一致',
+ COLL:'介词与固定搭配',CN:'中文直译导致',OMIT:'成分不全或重复'
+};
+
+/* ===== 题库占位 ===== */
+const D1=[];const D2=[];const D3=[];
+D1.push(
+{id:'g01',type:'mc',err:'FORM',
+ stem:'She is ____ university student, and she wants to be ____ engineer.',
+ opts:['a / an','an / an','a / a','an / a'],ans:0,rel:['g11'],
+ why:'university 首音是辅音 /j/ → 用 <b>a</b>；engineer 首音是元音 → 用 <b>an</b>。<b>冠词看的是读音，不是字母</b>——a university / an hour 是同一把尺子。'},
+{id:'g02',type:'mc',err:'COLL',
+ stem:'We arrived ____ Shanghai ____ the morning of May 1st.',
+ opts:['in / on','at / in','in / in','to / on'],ans:0,rel:['g12'],
+ why:'arrive <b>in</b> + 大地点（城市/国家）；"具体某天的早中晚"用 <b>on</b>。at 只用于"点"（at 7:00 / at night），in the morning 是泛指。'},
+{id:'g03',type:'mc',err:'FORM',
+ stem:'The teacher gave us some useful ____ and three pieces of ____.',
+ opts:['advices / informations','advice / information','advices / information','advice / informations'],ans:1,rel:['g26'],
+ why:'advice、information 都是<b>不可数名词</b>：没有复数、不加 an、配 much 不配 many。要计数就用 a piece of。<b>同类必背</b>：news / equipment / furniture / progress。'},
+{id:'g04',type:'mc',err:'FORM',
+ stem:'I have two brothers: one is a doctor, and ____ is a teacher.',
+ opts:['another','the other','others','other'],ans:1,rel:[],
+ why:'两个之间用 one … <b>the other</b>（一个 ↔ 剩下的那一个）；<b>another</b> 只用于三者以上中"另一个"。'},
+{id:'g05',type:'mc',err:'FORM',
+ stem:'About ____ of the students in our school come from the countryside.',
+ opts:['two third','two thirds','two-three','second third'],ans:1,rel:[],
+ why:'分数 = 分子基数词 + 分母序数词；<b>分子大于 1，分母要加 s</b> → two thirds。单数分母不加 s：one third。'},
+{id:'g06',type:'mc',err:'FORM',
+ stem:'This is ____ film I have ever seen.',
+ opts:['the most interesting','most interesting','the more interesting','the interesting most'],ans:0,rel:['g07'],
+ why:'"I have ever seen"这个语境把范围扩到了全部 → 必须是<b>最高级</b>，而且最高级前要加 <b>the</b>（指唯一的那一个）。'},
+{id:'g07',type:'mc',err:'FORM',
+ stem:'He speaks English ____ than his brother.',
+ opts:['fluent','more fluently','more fluent','most fluently'],ans:1,rel:['g06'],
+ why:'修饰<b>动词</b> speaks 要用副词 fluently；有 than 就是比较级；<b>副词的比较级一律加 more</b>（more fluently）。'},
+{id:'g08',type:'mc',err:'CN',
+ stem:'____ you study hard, you will not pass the exam.',
+ opts:['Unless','If','Although','Because'],ans:0,rel:['g20'],
+ why:'Unless = if … not（除非）。选 If 会把这句变成"你努力就过不了"，语义反了。<b>凡是中文说"除非"，先用 Unless 试一遍。</b>'},
+{id:'g09',type:'mc',err:'CN',
+ stem:'在雅思写作（学术文体）中，下面哪一句<b>最不合适</b>？',
+ opts:['Ouch! That hurts badly.','I was badly hurt.','The pain was severe.','It caused serious injury.'],ans:0,rel:['g27'],
+ why:'叹词（Ouch / Wow / Oh / Well）属<b>口语</b>，书面与学术写作里一律不用；句末也避免感叹号。要表达就写客观陈述——这不是对错问题，是文体问题。'},
+{id:'g10',type:'mc',err:'CN',
+ stem:"There is ____ water in the bottle. Let's buy some.",
+ opts:['a few','few','a little','little'],ans:3,rel:['g03'],
+ why:'两步判断：① water 不可数 → 排除 a few / few；② "买点水吧"说明几乎没有了 → <b>little（否定含义，几乎没有）</b>；a little 是"还有一点"，语义反了。'},
+{id:'g11',type:'mc',err:'FORM',
+ stem:'Their ____ of the new policy was quite different from ours.',
+ opts:['interpret','interpretation','interpreted','interpreting'],ans:1,rel:['g15'],
+ why:'空格前是 Their（形容词性物主代词），后面必须是<b>名词</b> → interpretation（-ation 是"动词→名词"高频后缀）。写作时想不出词性，往往是构词法没打通。'},
+{id:'g12',type:'mc',err:'COLL',
+ stem:'Which sentence is grammatically correct?',
+ opts:['We discussed about the plan.','We discussed the plan.','We discussed on the plan.','We discussed to the plan.'],ans:1,rel:['g02'],
+ why:'discuss 是<b>及物动词</b>，直接接宾语，不加 about。<b>中国学生的通病</b>：给不及物动词漏介词，给及物动词多加介词。要连动词的及物性一起背。'},
+{id:'g13',type:'mc',err:'AGR',
+ stem:'I ____ in this city for ten years by the end of next month.',
+ opts:['live','will live','will have lived','lived'],ans:2,rel:['g02'],
+ why:'by the end of + <b>将来</b>时间 + for + 时长 → <b>将来完成时</b> will have lived。<b>先圈时间状语，再定时态</b>，这一步能避开大部分时态错。'},
+{id:'g14',type:'mc',err:'FORM',
+ stem:'If it ____ not for your help, I would have failed the exam.',
+ opts:['was','were','had been','is'],ans:2,rel:['g13'],
+ why:'看主句：would <b>have</b> failed 说明"反的是过去"→ 从句用 <b>had done</b>（If it had not been for…）。If it were not for… 反的是现在，主句会是 would fail。'},
+{id:'g15',type:'mc',err:'STRU',
+ stem:'____ from the top of the tower, the city looks beautiful.',
+ opts:['Seeing','Seen','To see','Having seen'],ans:1,rel:['g16'],
+ why:'逻辑主语是 the city，城市是"<b>被看</b>"的 → 用过去分词 Seen（= When the city is seen…）。三步定音：① 谁发出的动作 ② 主动还是被动 ③ 先发生还是同时。'},
+{id:'g16',type:'mc',err:'STRU',
+ stem:'The work ____, they went home.',
+ opts:['finished','finishing','to finish','was finished'],ans:0,rel:['g15'],
+ why:'"工作完成"和主句主语 they <b>不是同一个主语</b> → 不能用普通分词，要保留动作自己的主语，这就是<b>独立主格</b>：名词 + 分词。也可写 The work having been finished。'},
+{id:'g17',type:'mc',err:'STRU',
+ stem:'— Someone is knocking at the door. — It ____ be Tom; he said he would come.',
+ opts:['can','must','need','should'],ans:1,rel:['g18'],
+ why:'有证据的肯定推测用 <b>must</b>。关键坑：<b>can 不能用于肯定推测</b>，只能 can\'t be（否定）。should 是"按理应该"，推测力度弱。'},
+{id:'g18',type:'mc',err:'STRU',
+ stem:'The flowers in the garden ____ sweet.',
+ opts:['smell','are smelt','smells','are smelling'],ans:0,rel:['g26','g22'],
+ why:'smell 作<b>系动词</b>时后接形容词作表语，主语 flowers 复数 → smell，<b>且永远不用被动</b>（are smelt 是典型错）。同类：taste / sound / look / feel。'},
+{id:'g19',type:'mc',err:'FORM',
+ stem:"I'll have my computer ____ tomorrow.",
+ opts:['repair','repairing','repaired','to repair'],ans:2,rel:['g15'],
+ why:'have sth <b>done</b> = 让某事被别人做（电脑是"被修"的）→ repaired。对比 have sb <b>do</b>（让某人做，主动）。同类：I had my hair cut。'},
+{id:'g20',type:'mc',err:'CN',
+ stem:'The reason ____ he was late was ____ he missed the bus.',
+ opts:['why / that','that / why','why / because','because / that'],ans:0,rel:['g24'],
+ why:'定语从句用 why；表语从句用 <b>that</b>（The reason is that…）。The reason is <b>because</b> 是语义重复（reason 已经表原因），口语常见但书面/雅思算错。'},
+{id:'g21',type:'mc',err:'STRU',
+ stem:'In "He told me the truth yesterday", what is the grammatical function of <b>yesterday</b>?',
+ opts:['宾语','状语','定语','同位语'],ans:1,rel:[],
+ why:'判断成分先问一句：<b>它修饰谁 / 补充谁？</b> yesterday 描述"告诉"发生的时间 → 状语。这里的宾语有两个：间接宾语 me（人）、直接宾语 the truth（物）。'},
+{id:'g22',type:'mc',err:'STRU',
+ stem:'____ that the company will close two of its factories.',
+ opts:['It is reported','It reported','That is reported','It reports'],ans:0,rel:['g20'],
+ why:'"据说/据报道"的固定被动句式：<b>It is reported / said / believed that…</b>。People report → It is reported。泛指主语改被动是学术写作的提分点。'},
+{id:'g23',type:'mc',err:'STRU',
+ stem:'Not only ____ the exam, but he also got the highest score.',
+ opts:['he passed','passed he','did he pass','he did pass'],ans:2,rel:['g17'],
+ why:'Not only 置于句首 → <b>主句部分倒装</b>：did he pass。后半句 but he also… 保持正常语序。<b>倒装倒的是主句</b>，这条记牢。'},
+{id:'g24',type:'mc',err:'STRU',
+ stem:'It was not until midnight ____ he finished his homework.',
+ opts:['when','that','which','then'],ans:1,rel:['g20','g25'],
+ why:'强调句是固定框架 <b>It is/was … that …</b>——被强调部分不管是时间还是地点，一律用 that（只有"人"可以用 who）。用 when 是把它当成了时间状语从句。'},
+{id:'g25',type:'mc',err:'OMIT',
+ stem:'While ____ in London, she made many friends.',
+ opts:['studied','studying','she study','study'],ans:1,rel:['g15','g20'],
+ why:'主从句主语一致（都是 she）→ 省略从句的"主语 + be"：While (she was) in London；从句动作主动且持续，可再降一级为现在分词 → While <b>studying</b>。'},
+{id:'g26',type:'mc',err:'AGR',
+ stem:'Neither of the students ____ able to answer the question.',
+ opts:['are','is','were','have been'],ans:1,rel:['g04'],
+ why:'neither of / either of / each of / one of + 复数名词 作主语 → 谓语一律用<b>单数</b>。主语后面那一长串介词短语不算数，核心词才是"两者中没有一个"。'},
+{id:'g27',type:'mc',err:'FORM',
+ stem:'Which sentence is punctuated correctly?',
+ opts:['"I will be there at six" he said.','"I will be there at six," he said.','"I will be there at six", he said.','"I will be there at six." he said.'],ans:1,rel:[],
+ why:'① 逗号要放在<b>引号里面</b>（"…six," he said.）；② 引出说话人的 he 是<b>小写</b>；③ 句末标点不能跑到引号外面。<b>更别提中文标点</b>——机考一律用英文标点。'}
+);
+D1.forEach((q,i)=>q.no=i+1);
+
+D2.push(
+{id:'g01',type:'seg',err:'FORM',
+ segs:['He waited for','a','hour before the bus came.'],wrong:1,
+ cps:[{name:'an（hour 的 h 不发音）',re:/^\s*an\b/i},{name:'不能保留 a',re:/^\s*a\b(?!n)/i,neg:true}],
+ ref:'an',
+ why:'hour 的 h 不发音，实际读音以元音开头 → <b>an hour</b>。对比 a university（/j/ 辅音音），这就是"读音决定冠词"的两面。'},
+{id:'g02',type:'seg',err:'COLL',
+ segs:['He has been working here','since','five years.'],wrong:1,
+ cps:[{name:'for（+ 时间段）',re:/^\s*for\b/i},{name:'不能保留 since',re:/since/i,neg:true}],
+ ref:'for',
+ why:'<b>since + 时间点</b>（since 2020 / since he left）；<b>for + 时间段</b>（for five years）。看到 five years 这种"长度"就是 for，而且现在完成时配 for 才顺。'},
+{id:'g03',type:'seg',err:'FORM',
+ segs:['The teacher gave me','many useful advices','on how to study.'],wrong:1,
+ cps:[{name:'advice（不可数，不加 s）',re:/\badvice\b/i},{name:'不能有 advices',re:/advices/i,neg:true},{name:'many → much / a lot of',re:/\b(much|a lot of|lots of|some|plenty of)\b/i}],
+ ref:'much useful advice',
+ why:'advice 不可数 → 不能加 s，也不能用 many 修饰。<b>要改就得两处一起改</b>：many → much，advices → advice。'},
+{id:'g04',type:'seg',err:'FORM',
+ segs:['My two cousins are both teachers:','one','teaches maths and another teaches English.'],wrong:2,
+ cps:[{name:'the other（两者之一）',re:/the other/i}],
+ ref:'teaches maths and the other teaches English.',
+ why:'只有两个人 → one … <b>the other</b>。another 用于三者以上中"另一个"，这里用了就变成"第三个表妹"了。'},
+{id:'g05',type:'seg',err:'FORM',
+ segs:['About','two third','of the workers are women.'],wrong:1,
+ cps:[{name:'two thirds（分子>1 分母加 s）',re:/two thirds/i}],
+ ref:'two thirds',
+ why:'分数的分母用序数词，<b>分子大于 1 时加 s</b> → two thirds；三分之一才是 one third。'},
+{id:'g06',type:'seg',err:'FORM',
+ segs:['This is','the more interesting','book I have ever read.'],wrong:1,
+ cps:[{name:'the most interesting（最高级）',re:/the most interesting/i}],
+ ref:'the most interesting',
+ why:'"I have ever read"把范围拉到全部 → 必须是最高级 the most interesting。比较级只能在两者之间比——看到 ever，先想最高级。'},
+{id:'g07',type:'seg',err:'FORM',
+ segs:['He finished the exam','more quick','than anyone else in the room.'],wrong:1,
+ cps:[{name:'more quickly（副词比较级）',re:/more quickly/i}],
+ ref:'more quickly',
+ why:'修饰动词 finished 要用<b>副词</b> quickly，比较级加 more。形容词管名词，副词管动词——这个分工不搞清，作文里会一路错下去。'},
+{id:'g08',type:'seg',err:'CN',
+ segs:['He studied very hard,','and','he still failed the exam.'],wrong:1,
+ cps:[{name:'but / yet / however（转折）',re:/^\s*(but|yet|however)\b/i}],
+ ref:'but',
+ why:'"努力"和"还是没过"是<b>转折</b>，不是并列 → but。另一个必记点：Although 与 but 只能留一个，中文的"虽然…但是…"在英语里是二选一。'},
+{id:'g09',type:'seg',err:'CN',
+ segs:['In the report he wrote:','Wow, the results are amazing!','and then submitted it.'],wrong:1,
+ cps:[{name:'去掉 Wow，改成客观陈述',re:/^\s*(the|these|those|its|it)\b/i},{name:'不能保留 Wow',re:/wow/i,neg:true},{name:'不能用感叹号',re:/!/,neg:true}],
+ ref:'The results were remarkable.',
+ why:'叹词和感叹号属<b>口语文体</b>，报告/论文/雅思写作里一律不用。改成客观陈述既是对的，也是文体要求。'},
+{id:'g10',type:'seg',err:'CN',
+ segs:['Hurry up! We have','a little','time left and the train leaves in ten minutes.'],wrong:1,
+ cps:[{name:'little（几乎没有）',re:/^\s*(very\s+)?little\b/i},{name:'不能保留 a little',re:/^\s*a\s+little\b/i,neg:true}],
+ ref:'little',
+ why:'Hurry up 已经说明时间不多了 → <b>little 表否定</b>。a little 是"还有一点"，语义正好反了。<b>a 的有无 = 肯定 / 否定</b>，这是限定词的核心。'},
+{id:'g11',type:'seg',err:'FORM',
+ segs:['His','explain','of the accident was not convincing.'],wrong:1,
+ cps:[{name:'explanation（名词）',re:/explanation/i}],
+ ref:'explanation',
+ why:'物主代词 His 后面必须是名词 → explanation。-ation / -ment / -ness 是"动词→名词"的三个高频后缀，现场造词就靠它们。'},
+{id:'g12',type:'seg',err:'COLL',
+ segs:['We must','listen','the teacher carefully in class.'],wrong:1,
+ cps:[{name:'listen to（不及物动词加介词）',re:/listen to/i}],
+ ref:'listen to',
+ why:'listen 是<b>不及物动词</b>，不能直接带宾语，必须加 to。同类必背：arrive at/in、wait for、depend on、agree with。'},
+{id:'g13',type:'seg',err:'AGR',
+ segs:['When I arrived at the station,','the train','already left.'],wrong:2,
+ cps:[{name:'had already left（过去完成时）',re:/had (already )?left/i}],
+ ref:'had already left',
+ why:'"火车开走"发生在"我到站"之前 → <b>过去完成时</b>。中文没有时态，凡是有"先/后"含义的句子，落英文时都要问一句：谁在前？'},
+{id:'g14',type:'seg',err:'FORM',
+ segs:['I wish I','was','ten years younger.'],wrong:1,
+ cps:[{name:'were（虚拟语气 be 一律 were）',re:/^\s*were\b/i}],
+ ref:'were',
+ why:'wish 后接<b>虚拟语气</b>，be 动词不分人称一律用 were。看到 wish / if 与事实相反 / would rather，动笔前先定"反的是哪个时间"。'},
+{id:'g15',type:'seg',err:'FORM',
+ segs:["I'm looking forward to",'hear','from you soon.'],wrong:1,
+ cps:[{name:'hearing（介词 to + 动名词）',re:/hearing/i}],
+ ref:'hearing',
+ why:'look forward to 里的 to 是<b>介词</b>，不是不定式符号 → 接 doing。同类必背：be used to doing、devote oneself to doing、pay attention to doing。'},
+{id:'g16',type:'seg',err:'STRU',
+ segs:['The homework','finishing',', he went out to play.'],wrong:1,
+ cps:[{name:'finished / having been finished',re:/finished/i}],
+ ref:'finished',
+ why:'逗号前后主语不同（作业 / 他）→ 用<b>独立主格</b>：名词 + 分词。"作业"是被完成的 → 过去分词 finished。'},
+{id:'g17',type:'seg',err:'STRU',
+ segs:['I','must have finished','the report yesterday, but I forgot.'],wrong:1,
+ cps:[{name:'should have finished（本该做而没做）',re:/should have finished|ought to have finished/i}],
+ ref:'should have finished',
+ why:'"本该做却没做"= <b>should have done</b>。must have done 是"一定做过"的推测，和后面的 but I forgot 直接矛盾——后半句是判断前半句的钥匙。'},
+{id:'g18',type:'seg',err:'STRU',
+ segs:['The soup','is tasted','delicious.'],wrong:1,
+ cps:[{name:'tastes（系动词不用被动）',re:/^\s*tastes\b/i}],
+ ref:'tastes',
+ why:'taste 在这里是<b>系动词</b>，主语单数 → tastes，后接形容词作表语。<b>系动词永远不用被动</b>——is tasted 是最典型的错法。'},
+{id:'g19',type:'seg',err:'FORM',
+ segs:['The teacher made us','to hand in','the homework on Friday.'],wrong:1,
+ cps:[{name:'hand in（make sb do 不带 to）',re:/^\s*(hand|submit|give)\b/i},{name:'不能保留 to',re:/^\s*to\b/i,neg:true}],
+ ref:'hand in',
+ why:'使役动词 make / let / have 后接<b>省略 to 的不定式</b>（make sb do）。只有变成被动时才恢复 to：be made to do。'},
+{id:'g20',type:'seg',err:'OMIT',
+ segs:['This is the house','where','I lived in last year.'],wrong:1,
+ cps:[{name:'which / that（where = in which，二者只能留一个）',re:/which|that/i}],
+ ref:'which',
+ why:'where = in which，句尾已经有一个 in → 必须换成 which/that。<b>判断用 which 还是 where</b>：看从句里缺主语/宾语（→which）还是缺状语（→where）。'},
+{id:'g21',type:'seg',err:'STRU',
+ segs:['The man','who he is standing','there is my uncle.'],wrong:1,
+ cps:[{name:'who is standing（去掉多余的 he）',re:/who is standing/i},{name:'不能有 he',re:/\bhe\b/i,neg:true}],
+ ref:'who is standing',
+ why:'关系代词 who <b>本身已经充当从句的主语</b>，再加 he 就成了两个主语。<b>关系词在从句里要"占一个位子"</b>——这是从句篇最该内化的一条。'},
+{id:'g22',type:'seg',err:'STRU',
+ segs:['The accident','was happened','last night.'],wrong:1,
+ cps:[{name:'happened（不及物动词没有被动）',re:/^\s*happened\b/i}],
+ ref:'happened',
+ why:'happen 是<b>不及物动词</b>，没有被动语态。同类一律不用被动：take place / occur / arise / break out / belong to。<b>判断被动只有一条：主语是"做"还是"被做"。</b>'},
+{id:'g23',type:'seg',err:'STRU',
+ segs:['Hardly','he had got','home when it began to rain.'],wrong:1,
+ cps:[{name:'had he got（部分倒装）',re:/had he got|had he gotten/i}],
+ ref:'had he got',
+ why:'否定/半否定词置于句首 → 主句<b>部分倒装</b>（助动词提到主语前）。触发词清单：hardly / scarcely / seldom / never / little / not only / no sooner / at no time。'},
+{id:'g24',type:'seg',err:'STRU',
+ segs:['It was in 2019','when','she graduated from university.'],wrong:1,
+ cps:[{name:'that（强调句框架一律用 that）',re:/^\s*that\b/i}],
+ ref:'that',
+ why:'强调句框架 <b>It is/was … that …</b>，被强调部分即使是时间也用 that（人可用 who）。<b>试金石</b>：去掉 It was 和 that，句子依然完整——所以这里是强调句，不是时间状语从句。'},
+{id:'g25',type:'seg',err:'OMIT',
+ segs:['While','he walking','in the park, he met an old friend.'],wrong:1,
+ cps:[{name:'walking（省略 he was）',re:/^\s*walking\b/i}],
+ ref:'walking',
+ why:'省略要么省干净，要么不省。这里保留了 he 却丢了 was，语法就崩了。正确写法：While walking…（省略）或 While he was walking…（不省略）。'},
+{id:'g26',type:'seg',err:'AGR',
+ segs:['The number of students in our school','have','increased sharply.'],wrong:1,
+ cps:[{name:'has（主语是 number，单数）',re:/^\s*has\b/i}],
+ ref:'has',
+ why:'<b>The number of + 复数名词 → 单数谓语</b>（主语是 number）；对比 <b>A number of students have…</b>（主语是 students，复数）。差一个 the，谓语就翻个个儿。'},
+{id:'g27',type:'seg',err:'FORM',
+ segs:['He said,','"I am tired"','and went to bed.'],wrong:1,
+ cps:[{name:'引号内加逗号："I am tired,"',re:/"i am tired,"/i}],
+ ref:'"I am tired,"',
+ why:'引语后面还要接着说（and went to bed），引号内就用<b>逗号</b>收尾（美式通行写法）。若是整句结束，句号才放引号内。'}
+);
+D2.forEach((q,i)=>q.no=i+1);
+
+D3.push(
+{id:'g01',type:'prod',err:'FORM',cn:'他是一个诚实的学生，想成为一名工程师。',ph:'He is ...',
+ cps:[{name:'an honest（读音决定冠词）',re:/an honest/i},{name:'an engineer',re:/an engineer/i},{name:'不能出现 a honest / a engineer',re:/a\s+(honest|engineer)/i,neg:true}],
+ ref:'He is an honest student and wants to be an engineer.',alt:'He is an honest student who wants to become an engineer.',
+ why:'honest 的 h 不发音、engineer 以元音开头 → 两个都用 <b>an</b>。这一题专门盯"读音决定冠词"这个习惯有没有落到手上。'},
+{id:'g02',type:'prod',err:'COLL',cn:'会议将在周五上午九点开始。',ph:'The meeting will begin ...',
+ cps:[{name:'at + 具体时刻',re:/at nine/i},{name:'on + 具体某天',re:/on friday/i}],
+ ref:"The meeting will begin at nine o'clock on Friday morning.",
+ alt:'The meeting will start at 9:00 on Friday morning.',
+ why:'<b>at 是"点"、on 是"面/某天"、in 是"容器/范围"</b>——同一套空间逻辑。九点用 at，周五上午用 on（"具体某天的早中晚"）。'},
+{id:'g03',type:'prod',err:'FORM',cn:'他给了我三条建议。',ph:'He gave me ...',
+ cps:[{name:'pieces of advice（不可数要用量词）',re:/pieces? of advice/i},{name:'不能有 advices',re:/advices/i,neg:true},{name:'three',re:/three/i}],
+ ref:'He gave me three pieces of advice.',
+ why:'advice 不可数 → 用 a piece of / pieces of 来计数。凡是"一条建议、一条消息、一件设备"，英语都要借量词。'},
+{id:'g04',type:'prod',err:'FORM',cn:'我有两个妹妹，一个学医，另一个学法律。',ph:'I have two sisters: one ...',
+ cps:[{name:'one … the other（两者之间的对应）',re:/one\b[\s\S]*\bthe other\b/i}],
+ ref:'I have two sisters: one studies medicine and the other studies law.',
+ alt:'I have two sisters. One studies medicine, and the other studies law.',
+ why:'<b>两者</b>之间 one … the other；<b>三者以上</b>才用 some … others。写成另一个前先数人数——这是代词篇的第一道关。'},
+{id:'g05',type:'prod',err:'AGR',cn:'我们班三分之二的学生来自农村。',ph:'Two thirds of ...',
+ cps:[{name:'two thirds（分子>1 分母加 s）',re:/two thirds/i},{name:'谓语用复数 come/are（主语是 students）',re:/\b(come|are)\b/i}],
+ ref:'Two thirds of the students in our class come from the countryside.',
+ why:'分数表达注意两点：① 分母序数词、分子>1 加 s；② <b>谓语的单复数看 of 后面的名词</b>（students 复数 → come）。这一句同时考了两件。'},
+{id:'g06',type:'prod',err:'FORM',cn:'这是我读过的最有趣的书。',ph:'This is ...',
+ cps:[{name:'the most interesting（最高级 + the）',re:/the most interesting/i},{name:'I have ever read',re:/i (have|'ve) ever read/i}],
+ ref:'This is the most interesting book I have ever read.',
+ alt:'This is the most interesting book that I have ever read.',
+ why:'"我读过的"是范围限定 → 用<b>最高级</b>，且最高级前加 the。<b>省略关系代词 that</b> 在这里更地道（它作宾语）。'},
+{id:'g07',type:'prod',err:'FORM',cn:'他英语说得比他哥哥流利。',ph:'He speaks English ...',
+ cps:[{name:'more fluently（副词比较级）',re:/more fluently/i},{name:'than 引出比较对象',re:/\bthan\b/i}],
+ ref:'He speaks English more fluently than his brother.',
+ why:'修饰动词 speaks 用<b>副词</b>，副词比较级加 more。有 than 就是比较级，这一步不能省。'},
+{id:'g08',type:'prod',err:'CN',cn:'他虽然很累，却一直工作到半夜。',ph:'Although ... , ...',
+ cps:[{name:'Although / Though / Even though 开头',re:/^\s*(although|though|even though)\b/i},{name:'不能出现 but',re:/\bbut\b/i,neg:true},{name:'until midnight',re:/until midnight|till midnight/i}],
+ ref:'Although he was very tired, he kept working until midnight.',
+ alt:"Though he was very tired, he kept working till midnight.",
+ why:'<b>中文的"虽然…但是…"是双连词，英语只能留一个。</b>Although 与 but 同现是四六级翻译和雅思写作里最典型的中式思维错误，一眼就能被看出。'},
+{id:'g09',type:'prod',err:'CN',cn:'把口语句 “Wow, the results are amazing!” 改写成一句适合学术写作的英文。',ph:'The results ...',
+ cps:[{name:'以 The / These / Those 开头的客观陈述',re:/^\s*(the|these|those)\b/i},{name:'不能保留 Wow',re:/wow/i,neg:true},{name:'不能用感叹号',re:/!/,neg:true}],
+ ref:'The results are remarkable.',alt:'These results are striking. / The findings are remarkable.',
+ why:'叹词和感叹号属口语文体。<b>雅思写作里"语气太夸张"是隐性扣分项</b>——把 amazing 换成 remarkable / striking / notable 立刻上档。'},
+{id:'g10',type:'prod',err:'CN',cn:'我们没多少时间了，得快点。',ph:'We have ... time left, ...',
+ cps:[{name:'little time（否定含义）',re:/little time/i},{name:'不能出现 a little',re:/a\s+little/i,neg:true}],
+ ref:'We have little time left, so we must hurry.',
+ why:'"没多少时间" → <b>little</b>（否定）；"还有一点时间"才是 a little。<b>a 的有无就是肯定/否定的开关</b>，这是中国人最容易忽略的一处。'},
+{id:'g11',type:'prod',err:'FORM',cn:'他对这个问题的解释不能令人信服。',ph:'His ... of the problem ...',
+ cps:[{name:'explanation（名词）',re:/explanation/i},{name:'not convincing / unconvincing',re:/not convincing|unconvincing/i}],
+ ref:'His explanation of the problem is not convincing.',
+ why:'物主代词 His 后接名词 → explanation。写作时想不出词性，不是词汇量问题，是<b>构词法</b>没打通。'},
+{id:'g12',type:'prod',err:'COLL',cn:'我们到达了机场，然后听了广播。',ph:'We arrived ...',
+ cps:[{name:'arrived at / in',re:/arrived (at|in)/i},{name:'listened to',re:/listened to|listen to/i}],
+ ref:'We arrived at the airport and then listened to the announcement.',
+ why:'两个不及物动词各要自己的介词：arrive <b>at</b>（小地点）、listen <b>to</b>。<b>背动词时一定要连介词一起背</b>，否则作文里必错。'},
+{id:'g13',type:'prod',err:'AGR',cn:'当我到达车站时，火车已经开走了。',ph:'When I arrived ..., the train ...',
+ cps:[{name:'When I arrived…',re:/when i arrived/i},{name:'had already left（过去完成时）',re:/had (already )?left/i}],
+ ref:'When I arrived at the station, the train had already left.',
+ why:'"开走"在"到达"之前 → <b>过去完成时 = 过去的过去</b>。中文没有时态，所以凡是有"已经/本来/在此之前"的句子，都要主动检查一次呼应。'},
+{id:'g14',type:'prod',err:'FORM',cn:'要是我昨天听了你的建议就好了。',ph:'I wish I ...',
+ cps:[{name:'wish / if only',re:/i wish|if only/i},{name:'had taken（指过去的虚拟）',re:/had (taken|followed|listened to)/i}],
+ ref:'I wish I had taken your advice yesterday.',
+ alt:'If only I had taken your advice yesterday.',
+ why:'wish 后的从句用虚拟语气：指现在用过去式，<b>指过去用 had done</b>。yesterday 是判断依据——先定"反的是哪个时间"。'},
+{id:'g15',type:'prod',err:'STRU',cn:'从山顶看，这座城市显得很美。',ph:'____ from the top of the mountain, ...',
+ cps:[{name:'Seen from…（过去分词开头）',re:/^\s*seen\s+from/i},{name:'the city looks',re:/the city looks/i}],
+ ref:'Seen from the top of the mountain, the city looks beautiful.',
+ alt:'When seen from the top of the mountain, the city looks beautiful.',
+ why:'城市是"<b>被看</b>"的 → 过去分词 Seen。这是非谓语三步定音的第二问：主动还是被动。<b>用错了就是悬垂修饰</b>。'},
+{id:'g16',type:'prod',err:'STRU',cn:'作业做完后，他出去玩了。',ph:'The homework ..., he went out ...',
+ cps:[{name:'独立主格：The homework + finished/done',re:/^\s*the homework\s+(finished|done|having been finished|over)/i},{name:'主句 he went out',re:/he went out/i}],
+ ref:'The homework finished, he went out to play.',
+ alt:'His homework (having been) finished, he went out to play.',
+ why:'逗号前后<b>主语不同</b>（作业 / 他）→ 不能直接用分词，必须用独立主格给自己配主语。判断标准就一句：逗号前后是不是同一个人。'},
+{id:'g17',type:'prod',err:'STRU',cn:'你本该早点告诉我，我本来能帮你的。',ph:'You should ... , I could ...',
+ cps:[{name:'should have told（本该做而没做）',re:/should have told/i},{name:'could have helped（本能够做）',re:/could have helped/i}],
+ ref:'You should have told me earlier; I could have helped you.',
+ why:'<b>情态动词 + have done</b> 是"对过去的虚拟"：should have done 本该做没做，could have done 本能够做没做。写作里用来表达遗憾/批评非常高效。'},
+{id:'g18',type:'prod',err:'STRU',cn:'这道菜闻起来很香，尝起来也不错。',ph:'The dish smells ... and tastes ...',
+ cps:[{name:'smells + 形容词',re:/smells?\s+\w+/i},{name:'tastes + 形容词',re:/tastes?\s+\w+/i},{name:'不能用被动',re:/\bis (smelt|smelled|tasted)\b/i,neg:true}],
+ ref:'The dish smells good and tastes nice.',
+ alt:'The dish smells delicious and tastes good.',
+ why:'smell / taste / sound / look / feel 作<b>系动词</b>时后面接形容词，且永远不用被动。<b>系动词只有一套逻辑：主语 = 表语。</b>'},
+{id:'g19',type:'prod',err:'FORM',cn:'我明天要去理发。',ph:'I will have my hair ...',
+ cps:[{name:'have + 宾语 + 过去分词',re:/have\s+(my|the)\s+hair\s+cut/i},{name:'不能出现 to cut',re:/to cut/i,neg:true}],
+ ref:'I will have my hair cut tomorrow.',
+ why:'<b>have sth done</b> = 让某事被别人做（头发是"被剪"的）。对比 have sb do（让某人做）。使役四兄弟 make / let / have / get 的搭配差别背成一组最省事。'},
+{id:'g20',type:'prod',err:'CN',cn:'他迟到的原因是他错过了公交车。',ph:'The reason why ... is that ...',
+ cps:[{name:'The reason why / that…',re:/the reason (why|that)/i},{name:'is that…（不是 is because）',re:/is that/i},{name:'不能出现 is because',re:/is because/i,neg:true}],
+ ref:'The reason why he was late is that he missed the bus.',
+ why:'定语从句用 why，表语从句用 <b>that</b>。The reason is because 语法上重复（reason 已表原因），口语常见但书面算错。<b>这一句同时练了从句 + 被动语感的克制。</b>'},
+{id:'g21',type:'prod',err:'STRU',cn:'写出一个含「双宾语」的英文句子（谓语动词后面跟"人 + 物"两个宾语）。',ph:'He gave ...',
+ cps:[{name:'动词 + 人 + 物（双宾语结构）',re:/\b(gave|sent|told|showed|brought|lent|offered|handed|taught|asked|wrote|read|bought|cost|made)\s+(me|him|her|us|them|you|it)\s+\w+/i},{name:'句子完整（首字母大写 + 句末标点）',re:/^[A-Z][\s\S]*[.!?]\s*$/}],
+ ref:'He gave me a book.',alt:'She sent him a letter. / The teacher told us a story.',
+ why:'双宾语 = 间接宾语（人）+ 直接宾语（物），顺序固定为"人前物后"。若把物提前就要加介词：give <b>a book to</b> me。<b>句型意识就是从这里长出来的。</b>'},
+{id:'g22',type:'prod',err:'STRU',cn:'据说这家公司明年将关闭两家工厂。',ph:'It is reported that ...',
+ cps:[{name:'It is reported / said / believed that…',re:/it is (reported|said|believed)/i},{name:'will close',re:/will close/i}],
+ ref:'It is reported that the company will close two of its factories next year.',
+ alt:'The company is reported to close two of its factories next year.',
+ why:'"据说/据报"用 <b>It is reported that…</b>——比 People say 更学术，是雅思写作的提分句式。原文的 People 这种泛指主语，改被动时正好消失。'},
+{id:'g23',type:'prod',err:'STRU',cn:'直到午夜他才完成作业。',ph:'Not until midnight ...',
+ cps:[{name:'Not until 置于句首',re:/^\s*not until/i},{name:'主句部分倒装 did he finish',re:/did he (finish|complete)/i}],
+ ref:'Not until midnight did he finish his homework.',
+ why:'Not until 提到句首 → <b>倒装的是主句</b>，从句（如果有）保持陈述语序。中文的"直到…才"在英语里正好对应这个倒装结构。'},
+{id:'g24',type:'prod',err:'STRU',cn:'用强调句表达「我是在图书馆遇见他的」。',ph:'It was ... that ...',
+ cps:[{name:'It was in the library that…',re:/^\s*it was in the library that/i},{name:'I met him',re:/i met him/i}],
+ ref:'It was in the library that I met him.',
+ why:'强调句是固定框架 <b>It is/was + 被强调部分 + that + 其余部分</b>，其余部分语序不变。判断真伪：去掉 It was 和 that，句子依然完整。'},
+{id:'g25',type:'prod',err:'OMIT',cn:'在伦敦期间，她交了很多朋友。（用省略或分词结构，不要用完整从句）',ph:'While ____ in London, ...',
+ cps:[{name:'While + doing（省略 she was）',re:/while\s+(staying|studying|living)/i},{name:'不能出现 while she was',re:/while she (was|studied|lived)/i,neg:true}],
+ ref:'While staying in London, she made many friends.',
+ why:'主从句主语一致 → 可以省略从句的"主语 + be"，主动且持续就降为现在分词。<b>省略和"非谓语降级"是同一条链上的两步。</b>'},
+{id:'g26',type:'prod',err:'AGR',cn:'我们学校学生的数量正在迅速增长。',ph:'The number of students ...',
+ cps:[{name:'The number of students…',re:/the number of students/i},{name:'is increasing（单数谓语）',re:/\bis (increasing|rising|growing|going up)/i},{name:'不能出现 are increasing',re:/\bare (increasing|rising|growing)/i,neg:true}],
+ ref:'The number of students in our school is increasing rapidly.',
+ why:'<b>The number of… = 单数</b>（主语是 number）；<b>A number of… = 复数</b>（主语是后面的名词）。差一个 the，谓语就翻个个儿。'},
+{id:'g27',type:'prod',err:'FORM',cn:'翻译「他说：“我明天会来。”」，注意标点。',ph:'He said, ...',
+ cps:[{name:'said, + 引号内首字母大写',re:/said,\s*"i\b/i},{name:'句末标点放在引号里面',re:/[.!?]"\s*$/}],
+ ref:'He said, "I will come tomorrow."',
+ why:'① 逗号在引号<b>外</b>（引出引语），② 引号内首字母<b>大写</b>，③ 句末标点放在引号<b>内</b>。<b>三个位置错一个都算标点错</b>——而这些位置中文和英文正好相反。'}
+);
+D3.forEach((q,i)=>q.no=i+1);
+
+
+D1.forEach(q=>q.day=1);D2.forEach(q=>q.day=2);D3.forEach(q=>q.day=3);
+const BANK=[...D1,...D2,...D3];
+const DAYS={1:{t:'Day 1 · 识别层（认得出吗）',s:'27 题 · 单选 · 建议 12 分钟',d:'这一节只问一件事：这个语法点出现时，你认不认得出对错。认出是第一步，认不出就不用谈会不会用。'},
+ 2:{t:'Day 2 · 应用层（改得对吗）',s:'27 题 · 找错+改正 · 建议 25 分钟',d:'每题先点出错误的那一段，再把正确形式写进输入框。这一节测的是"能不能发现并修正"，比认得难一档。'},
+ 3:{t:'Day 3 · 产出层（写得出吗）',s:'27 题 · 中译英/按要求造句 · 建议 35 分钟',d:'给你中文或任务，你自己写出完整英文句子。这一节权重最高——写作能力最终就落在这里。'},
+ 0:{t:'诊断报告（27×3 矩阵）',s:'',d:''}};
+/* ===== 状态 ===== */
+const SKEY='gd27_v2';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const K=q=>q.day+':'+q.id, KF=q=>q.day+':'+q.id+':F';
+const norm=s=>String(s||'').replace(/\u00a0/g,' ').replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").trim();
+const qMax=q=>q.type==='mc'?1:q.type==='seg'?1+q.cps.length:q.cps.length;
+
+let state=load();
+let cur=1, qi=0;
+function load(){try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&s.ans)return Object.assign({ans:{},rev:{},submitted:false,lastDay:1,qi:0},s);}catch(e){}return{ans:{},rev:{},submitted:false,lastDay:1,qi:0};}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(state));}catch(e){}}
+const listOf=d=>BANK.filter(q=>q.day===d);
+function answered(q){const a=state.ans[K(q)];return q.type==='mc'||q.type==='seg'?a!=null:!!(a&&a.trim());}
+
+/* ===== 渲染 ===== */
+function renderDays(){
+  const h=[1,2,3].map(d=>{const l=listOf(d),dn=l.filter(answered).length,on=cur===d?' on':'';
+    return `<button class="day${on}" data-d="${d}"><b>${on?'<span class="dot"></span>':''}${DAYS[d].t}</b>
+      <span>${DAYS[d].s} · 已完成 ${dn}/27</span></button>`;}).join('');
+  const done=BANK.filter(answered).length;
+  const rep=`<button class="day${cur===0?' on':''}" data-d="0" style="${done?'':'opacity:.6'}">
+      <b>诊断报告 · 27×3 矩阵</b><span>全卷已完成 ${done}/81 · 点此查看</span></button>`;
+  $('#days').innerHTML=h+rep;
+  document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{cur=+b.dataset.d;state.lastDay=cur;qi=0;save();render();win();});
+}
+function qText(q){return q.cn||(q.stem?String(q.stem).replace(/<[^>]+>/g,''):(q.segs?q.segs.join(' '):''));}
+
+function render(){
+  renderDays();
+  if(cur===0){hlRoot=null;renderReport();return;}
+  const L=listOf(cur); if(qi>=L.length)qi=0;
+  const q=L[qi], no=qi+1, key=K(q);
+  const kindTxt={1:'识别层 · 单选',2:'应用层 · 找错并改正',3:'产出层 · 中译英'}[cur];
+  let left,right='';
+  if(q.type==='mc'){
+    left=`<p class="qhead"><span class="qnum">${String(no).padStart(2,'0')}</span>
+      <span class="qmeta">${PARTS[q.id].n} ｜ ${q.stem.replace(/____/g,'<b style="color:var(--acc)">____</b>')}<br>
+      <span class="sectag">${kindTxt} · 1 分</span></span></p>`;
+    right=`<div class="opts">${q.opts.map((o,i)=>
+      `<button class="opt${state.ans[key]===i?' sel':''}" data-i="${i}"><span class="ol">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+  } else if(q.type==='seg'){
+    left=`<p class="qhead"><span class="qnum">${String(no).padStart(2,'0')}</span>
+      <span class="qmeta">${PARTS[q.id].n} ｜ 点出<b>错误的那一段</b>，再把正确形式写在右边<br>
+      <span class="sectag">${kindTxt} · ${qMax(q)} 分（选段 1 + 改正 ${q.cps.length}）</span></span></p>
+      <div class="stem">${q.segs.map((s,i)=>`<span class="seg${state.ans[key]===i?' sel':''}" data-i="${i}">${esc(s)}</span>`).join(' ')}</div>`;
+    right=`<div style="font-size:13px;color:var(--tx2);margin-bottom:10px">改正后的写法（只写改对的那一小段即可）：</div>
+      <input class="ansline" id="inp" placeholder="正确形式" value="${esc(state.ans[KF(q)]||'')}">`;
+  } else {
+    left=`<p class="qhead"><span class="qnum">${String(no).padStart(2,'0')}</span>
+      <span class="qmeta">${PARTS[q.id].n} ｜ 写出完整英文句子<br>
+      <span class="sectag">${kindTxt} · ${qMax(q)} 分</span></span></p>
+      <div class="hintcn" style="padding:16px;border-left:none;background:var(--panel2);border-radius:11px;font-size:16px;color:var(--tx)">${esc(q.cn)}</div>`;
+    right=`<textarea class="box" id="inp" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="${esc(q.ph||'Type your answer here...')}">${esc(state.ans[key]||'')}</textarea>
+      <div class="wc"><span>没有拼写检查、没有自动纠错——和雅思机考一样</span><span id="wc">0 words</span></div>`;
+  }
+  right+=`<div class="bar"><button class="btn" id="btnClear">Clear</button>
+      <button class="btn rev${state.rev[key]?' on':''}" id="btnRev">${state.rev[key]?'已标记 Review':'Review 稍后回看'}</button></div>`;
+  $('#stage').innerHTML=`<div class="card"><h3>${DAYS[cur].t}</h3><p>${DAYS[cur].d}</p>
+      <div class="tagline"><span class="tg">题号 ${String(no).padStart(2,'0')} = ${q.id}《${PARTS[q.id].n}》</span>
+      <span class="tg">${PARTS[q.id].g}篇</span><span class="tg">本层 27 题</span><span class="tg">进度自动保存</span></div></div>
+    <div class="exam"><div class="qleft">${left}</div><div class="qright">${right}</div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;state.ans[key]=state.ans[key]===i?null:i;save();render();});
+  document.querySelectorAll('.seg').forEach(s=>s.onclick=()=>{const i=+s.dataset.i;state.ans[key]=state.ans[key]===i?null:i;save();render();});
+  const inp=$('#inp');
+  if(inp){inp.addEventListener('input',()=>{const kk=q.type==='seg'?KF(q):key;state.ans[kk]=inp.value;save();
+    if(q.type==='prod')$('#wc').textContent=(inp.value.trim()?inp.value.trim().split(/\s+/).length:0)+' words';updateProg();});
+    if(q.type==='prod')$('#wc').textContent=((inp.value.trim()?inp.value.trim().split(/\s+/).length:0))+' words';}
+  $('#btnClear').onclick=()=>{state.ans[key]=null;if(q.type==='seg')state.ans[KF(q)]='';save();render();};
+  $('#btnRev').onclick=()=>{state.rev[key]=!state.rev[key];save();render();};
+  $('#btnPrev').onclick=()=>{if(qi>0)qi--;else if(cur>1){cur--;qi=listOf(cur).length-1;}save();render();win();};
+  $('#btnNext').onclick=()=>{if(qi<L.length-1)qi++;else if(cur<3){cur++;qi=0;}save();render();win();};
+  renderGrid(L);hlRoot=$('.qleft');
+}
+function renderGrid(L){
+  $('#qgrid').innerHTML=L.map((q,i)=>{const key=K(q);
+    return `<button class="qb${answered(q)?' done':''}${i===qi?' cur':''}${state.rev[key]?' rv':''}" data-i="${i}" title="${q.id} ${PARTS[q.id].n}">${String(i+1).padStart(2,'0')}</button>`;}).join('');
+  document.querySelectorAll('.qb').forEach(b=>b.onclick=()=>{qi=+b.dataset.i;save();render();});
+  updateProg();
+}
+function updateProg(){const dn=listOf(cur).filter(answered).length,all=BANK.filter(answered).length;
+  $('#prog').textContent=`本层 ${dn}/27 · 全卷 ${all}/81`;}
+let hlRoot=null;
+function initHL(){const fb=$('#floatbtn');
+  document.addEventListener('mouseup',e=>{if(e.target.closest('#floatbtn'))return;const sel=window.getSelection();
+    if(hlRoot&&sel&&sel.toString().trim()&&hlRoot.contains(sel.anchorNode)){const r=sel.getRangeAt(0).getBoundingClientRect();
+      fb.style.display='flex';fb.style.left=Math.max(8,r.left+window.scrollX-10)+'px';fb.style.top=(r.top+window.scrollY-42)+'px';}
+    else fb.style.display='none';});
+  fb.querySelectorAll('button').forEach(b=>b.onclick=()=>{const sel=window.getSelection();
+    if(sel&&sel.toString().trim()&&b.dataset.act==='hl'){try{const r=sel.getRangeAt(0),sp=document.createElement('span');sp.className='hl';r.surroundContents(sp);}catch(e){}}
+    sel.removeAllRanges();fb.style.display='none';});}
+
+/* ===== 评分 ===== */
+function gradeQ(q){
+  const r={id:q.id,day:q.day,max:qMax(q),got:0,hits:[],a:state.ans[K(q)],f:state.ans[KF(q)]||''};
+  if(q.type==='mc'){const ok=r.a===q.ans;r.got=ok?1:0;r.hits.push({n:'选对答案',ok});}
+  else if(q.type==='seg'){const ok=r.a===q.wrong;r.got=ok?1:0;r.hits.push({n:'点对错误段落',ok});
+    const t=norm(r.f);q.cps.forEach(c=>{const h=c.re.test(t),o=t?(c.neg?!h:h):false;if(o)r.got++;r.hits.push({n:c.name,ok:o});});}
+  else{const t=norm(r.a);q.cps.forEach(c=>{if(!t){r.hits.push({n:c.name,ok:false});return;}
+    const h=c.re.test(t),o=c.neg?!h:h;if(o)r.got++;r.hits.push({n:c.name,ok:o});});}
+  r.pct=r.max?Math.round(r.got/r.max*100):0;
+  r.lv=r.pct>=100?'g':r.pct>=50?'y':'r';
+  return r;
+}
+function grade(){
+  const R=BANK.map(gradeQ);
+  const byKey={};R.forEach(r=>byKey[r.day+':'+r.id]=r);
+  const score=R.reduce((a,b)=>a+b.got,0),max=R.reduce((a,b)=>a+b.max,0);
+  const mx=PIDS.map(p=>({p,d:[1,2,3].map(d=>byKey[d+':'+p]||null)}))
+    .map(o=>{const v=o.d.map(r=>r?r.pct:null);const ok=v.filter(x=>x!=null);
+      const tot=ok.reduce((a,b)=>a+b,0);
+      o.v=v;o.avg=ok.length?Math.round(tot/ok.length):null;
+      o.lv=o.avg==null?'n':o.avg>=85?'g':o.avg>=60?'y':'r';return o;});
+  const layers=[1,2,3].map(d=>{const rs=R.filter(r=>r.day===d);const g=rs.reduce((a,b)=>a+b.got,0),m=rs.reduce((a,b)=>a+b.max,0);
+    return{d,n:DAYS[d].t.split('·')[1].trim(),v:m?Math.round(g/m*100):0,got:g,max:m};});
+  const em={};Object.keys(ERRS).forEach(k=>em[k]=0);
+  R.forEach(r=>{if(r.pct>=100)return;const q=BANK.find(x=>x.id===r.id&&x.day===r.day);em[q.err]=(em[q.err]||0)+(r.max-r.got);});
+  const grp={词法:[],动词:[],句法:[]};mx.forEach(o=>grp[PARTS[o.p].g].push(o));
+  const grpAvg={};Object.keys(grp).forEach(k=>{const a=grp[k].map(o=>o.avg).filter(x=>x!=null);
+    grpAvg[k]=a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;});
+  return{R,byKey,score,max,pct:Math.round(score/max*100),mx,layers,em,grp,grpAvg};
+}
+function normPen(){
+  let n=0;
+  BANK.filter(q=>q.type==='prod').forEach(q=>{const t=(state.ans[K(q)]||'').trim();if(!t)return;
+    if(/[\uff0c\u3002\uff1f\uff01\uff1b\uff1a\u3001\u201c\u201d\u2018\u2019\uff08\uff09]/.test(t))n+=6;
+    if(/^[a-z]/.test(t))n+=3; if(!/[.!?]$/.test(t))n+=3;});
+  return Math.min(n,30);
+}
+const WB='file:///C:/Users/13662/WorkBuddy/2026-08-31-20-05-05/learning-workbench/index.html#/p/';
+const ADVICE={
+ g01:'冠词三步走：可数吗 → 泛指还是特指 → 读音响不响。',g02:'介词先打通 at/on/in 的"点—面—容器"，再引申到时间。',
+ g03:'只记可数性。advice/information/news/equipment/furniture/progress 一律不可数。',g04:'两者 the other，三者以上 another/others。先数人数再动笔。',
+ g05:'分母序数词，分子>1 加 s；谓语单复数看 of 后面的名词。',g06:'与事实范围比较 → 最高级加 the。',
+ g07:'形容词管名词、副词管动词。修饰动词缺词先想副词。',g08:'中文双连词只能留一个（虽然…但是 / 因为…所以）。',
+ g09:'书面与学术写作不用叹词、不用感叹号。',g10:'a 的有无 = 肯定 / 否定，这是限定词的开关。',
+ g11:'-ation/-ment/-ness 变名词，-ful/-ive/-ous 变形容词。想不出词性就现场造词。',g12:'背动词连介词一起背，先分清及物还是不及物。',
+ g13:'先圈时间状语，再定时态；凡有"先/后"含义的句子都要检查呼应。',g14:'认标志词：if 与事实相反 / wish / would rather / suggest·demand。先定"反的是哪个时间"。',
+ g15:'非谓语三步定音：谁发出 → 主动被动 → 先后。主语不同就改独立主格。',g16:'独立主格只解决一件事：逗号前后是不是同一个人。',
+ g17:'情态动词两条线：推测强度刻度 + have done 表对过去的虚拟。',g18:'系动词 = 主表之间画等号，后接形容词，永远不用被动。',
+ g19:'make/let/have sb do 对比 have/get sth done，背成一组。',g20:'从句两条主干：关系词选谁（看从句缺什么）+ 宾语从句的语序与时态。',
+ g21:'拿自己的作文逐词标成分，标不出来的地方就是没掌握的地方。',g22:'被动只问一句：主语是"做"还是"被做"。It is said/reported 是提分句式。',
+ g23:'背触发词清单，记牢"倒装倒的是主句，从句不动"。',g24:'It is/was … that …；去掉框架句子仍完整，就是真强调句。',
+ g25:'省略要有规则：主语一致才省主语，结构对称才省谓语。省错比不省更扣分。',g26:'先找真正的主语，主语后那串介词短语不算。',
+ g27:'标点最容易暴露中式英语。写作前过一遍中英标点对照表。'};
+
+function renderReport(){
+  const G=grade(),pen=normPen();
+  const weak=G.mx.filter(o=>o.lv==='r').sort((a,b)=>a.avg-b.avg);
+  const warnp=G.mx.filter(o=>o.lv==='y').sort((a,b)=>a.avg-b.avg);
+  const good=G.mx.filter(o=>o.lv==='g');
+  const unknown=G.mx.filter(o=>o.avg==null);
+  const tone=G.pct>=85?['稳了，句子层面基本干净','var(--ok)']:G.pct>=70?['有明确漏点，但不难清','var(--warn)']
+            :G.pct>=50?['句子骨架不稳，按篇目定点补','var(--warn)']:['句子层面风险较高，先别写整篇作文','var(--bad)'];
+  const L=G.layers;
+  const insight=()=>{
+    const a=L[0].v,b=L[1].v,c=L[2].v;
+    if(a>0&&b>0&&c>0){
+      if(a>=70&&c<50)return '你的<b>识别层（'+a+'%）明显强于产出层（'+c+'%）</b>——这是最典型的"看得懂但写不出"。原因不是不懂规则，是没把它变成自动动作。补法：不重学，只多写，把 Day3 的句子默写到不用想。';
+      if(a<60)return '连<b>识别层都只有 '+a+'%</b>——说明这些语法点在你脑里还没有清晰的"对错界线"。先回 workbench 把概念图解过一遍，再谈产出。';
+      if(c>=70&&a<70)return '有意思：你的<b>产出比识别还高</b>。通常说明你是"凭语感写"而不是"按规则检查"——常见句能应付，长句和特殊结构就会漏。建议补规则。';
+      return '三层基本同步（'+a+'% / '+b+'% / '+c+'%），说明问题不在"某一层特别弱"，而在<b>整体精度</b>——多半是细节习惯（冠词、单复数、时态呼应）还没自动化。';
+    }
+    return '三层还没做完，先补完再横向比较——<b>分层落差本身就是最有用的诊断信号</b>。';
+  };
+  const mxRows=G.mx.map((o,i)=>{
+    const cell=v=>v==null?'<span class="mk n">–</span>':`<span class="mk ${v>=85?'g':v>=60?'y':'r'}">${v>=85?'\u2713':v>=60?'!':'\u2715'}</span>`;
+    return `<tr><td class="pn">${String(i+1).padStart(2,'0')} ${PARTS[o.p].n}<span>${PARTS[o.p].g}</span></td>
+      <td>${cell(o.v[0])}</td><td>${cell(o.v[1])}</td><td>${cell(o.v[2])}</td>
+      <td style="font-variant-numeric:tabular-nums;color:${o.lv==='g'?'var(--ok)':o.lv==='y'?'var(--warn)':o.lv==='r'?'var(--bad)':'var(--tx3)'};font-weight:600">${o.avg==null?'–':o.avg+'%'}</td>
+      <td><a href="${WB}${o.p}" target="_blank" style="color:var(--acc);font-size:12px">图解 ›</a></td></tr>`;}).join('');
+  const lay=G.layers.map(d=>`<div class="dim"><b>${d.n}</b>
+      <div class="dv" style="color:${d.v>=85?'var(--ok)':d.v>=60?'var(--warn)':'var(--bad)'}">${d.v}<small style="font-size:12px">%</small></div>
+      <div class="dimbar"><i style="width:${d.v}%;background:${d.v>=85?'var(--ok)':d.v>=60?'var(--warn)':'var(--bad)'}"></i></div></div>`).join('')
+    +['词法','动词','句法'].map(k=>`<div class="dim"><b>${k}篇均分</b>
+      <div class="dv" style="color:var(--acc)">${G.grpAvg[k]}<small style="font-size:12px">%</small></div>
+      <div class="dimbar"><i style="width:${G.grpAvg[k]}%;background:var(--acc)"></i></div></div>`).join('')
+    +`<div class="dim" style="border-color:color-mix(in srgb,var(--bad) 40%,var(--line))"><b>书面规范扣分</b>
+      <div class="dv" style="color:${pen?'var(--bad)':'var(--ok)'}">${pen?('−'+pen):'0'}</div>
+      <div style="font-size:11.5px;color:var(--tx3)">中文标点 / 未大写 / 缺句末标点</div></div>`;
+  const errTot=Object.values(G.em).reduce((a,b)=>a+b,0)||1;
+  const errRows=Object.entries(G.em).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+    `<div class="errow"><span class="el" title="${ERRWHY[k]}">${ERRS[k]}</span><span class="ebar"><i style="width:${Math.round(v/errTot*100)}%"></i></span><span class="en">${v}</span></div>`).join('')||'<div style="font-size:13px;color:var(--tx3)">无</div>';
+  const top=weak.slice(0,3).length?weak.slice(0,3):warnp.slice(0,3);
+  const topHTML=top.length?`<div class="lay">${top.map(o=>`<div class="dim" style="border-left:3px solid var(--bad)">
+      <b>${PARTS[o.p].n}</b><div class="dv" style="font-size:19px">${o.avg}%</div>
+      <div style="font-size:12.5px;color:var(--tx2);line-height:1.7">${ADVICE[o.p]||''}</div>
+      <div class="linkrow"><a class="btn" href="${WB}${o.p}" target="_blank" style="text-decoration:none">打开概念图解 ›</a></div></div>`).join('')}</div>`
+    :'<div class="notice">没有高危篇目——要么你确实稳，要么这一卷对你偏简单。下一套我会提高句式密度。</div>';
+
+  let revHTML='';
+  [1,2,3].forEach(d=>{
+    const rs=G.R.filter(r=>r.day===d);
+    revHTML+=`<div class="secttl" style="margin-top:20px">${DAYS[d].t}</div><div class="review">`+rs.map(r=>{
+      const q=BANK.find(x=>x.id===r.id&&x.day===d);
+      const mine=q.type==='mc'?(r.a!=null?'ABCD'[r.a]+'. '+q.opts[r.a]:'（未作答）')
+        :q.type==='seg'?((r.a!=null?'第'+(r.a+1)+'段':'（未选段）')+(r.f?' → '+r.f:'')):(r.a||'（未作答）');
+      return `<div class="ri"><div class="rih"><span class="rst ${r.lv}">${r.pct>=100?'\u2713':r.pct>=50?'!':'\u2715'}</span>
+        <span class="rt">${String(q.no).padStart(2,'0')} ${PARTS[q.id].n} · <span style="color:var(--tx2)">${ERRS[q.err]}</span></span>
+        <span class="rs">${r.got}/${r.max}</span></div>
+        <div class="rib">
+          <div class="kv"><span class="lb">题目</span>${esc(qText(q)).slice(0,160)}</div>
+          <div class="kv mine"><span class="lb">你的作答</span>${esc(mine).slice(0,260)}</div>
+          ${q.ref?`<div class="kv"><span class="lb">参考</span>${esc(q.ref)}</div>`:''}
+          ${q.alt?`<div class="kv"><span class="lb">也接受</span><span style="color:var(--tx2)">${esc(q.alt)}</span></div>`:''}
+          ${q.type==='mc'?`<div class="kv"><span class="lb">正确答案</span>${'ABCD'[q.ans]}. ${esc(q.opts[q.ans])}</div>`:''}
+          <div style="margin-top:10px">${r.hits.map(h=>`<div class="cp"><i class="${h.ok?'y':'n'}">${h.ok?'\u2713':'\u2715'}</i><span>${h.n}</span></div>`).join('')}</div>
+          <div class="why">${q.why}</div>
+          <div class="linkrow"><a class="btn" href="${WB}${q.id}" target="_blank" style="text-decoration:none">复习《${PARTS[q.id].n}》›</a></div>
+        </div></div>`;}).join('')+'</div>';
+  });
+
+  $('#stage').innerHTML=`<div class="rep">
+    <div class="scorehero">
+      <div><div class="bigscore" style="color:${tone[1]}">${G.pct}<small>/100</small></div>
+        <div style="font-size:12px;color:var(--tx3);margin-top:6px">原始 ${G.score}/${G.max} 点 · 已完成 ${BANK.filter(answered).length}/81 题</div></div>
+      <div class="herotext"><b>${tone[0]}</b>
+        <p>高危 <span style="color:var(--bad);font-weight:650">${weak.length}</span> 篇 · 待巩固 <span style="color:var(--warn);font-weight:650">${warnp.length}</span> 篇 · 已掌握 <span style="color:var(--ok);font-weight:650">${good.length}</span> 篇 · 未测 <span style="color:var(--tx3)">${unknown.length}</span> 篇</p>
+        <p>${insight()}</p>
+        <div class="linkrow"><button class="btn pri" id="btnCopyReport">复制成绩单（发给我）</button>
+          <button class="btn" id="btnCode">生成进度码</button>
+          <button class="btn" id="btnReset">清空重做</button></div></div>
+    </div>
+    <div class="secttl">分层能力（本卷最关键的一张图）</div>
+    <div class="lay">${lay}</div>
+    <div class="notice">识别层只问"对不对"；应用层问"改得对"；产出层问"写得出"。<b>三层之间的落差，比任何单一分数都更能说明问题在哪。</b></div>
+    <div class="secttl">27 篇 × 3 层 全景矩阵</div>
+    <table class="mx"><thead><tr><th style="text-align:left">篇目</th><th>识别</th><th>应用</th><th>产出</th><th>综合</th><th>复习</th></tr></thead><tbody>${mxRows}</tbody></table>
+    <div class="notice">✓ ≥85% ｜ ! 60–84% ｜ ✕ &lt;60% ｜ – 未测。<b>点最后一列的「图解」直接跳到该篇的概念动效</b>。同一行三格差异大 = 这个语法点你"认得但用不出"。</div>
+    <div class="secttl">优先处理的三项</div>${topHTML}
+    <div class="secttl">错因分布</div><div class="errs">${errRows}</div>
+    <div class="secttl">逐题精讲（点标题展开）</div>${revHTML}
+  </div>`;
+  document.querySelectorAll('.rih').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+  $('#btnCopyReport').onclick=()=>{const t=buildReportText(G);navigator.clipboard.writeText(t).then(()=>toast('成绩单已复制，直接粘贴给我就行')).catch(()=>showCode(t,'成绩单（长按全选复制）'));};
+  $('#btnCode').onclick=()=>showCode(pack(),'当前进度码');
+  $('#btnReset').onclick=()=>{if(confirm('确定清空全部作答、重新开始吗？此操作不可撤销。')){state={ans:{},rev:{},submitted:false,lastDay:1,qi:0};save();cur=1;qi=0;render();}};
+}
+function buildReportText(G){
+  const L=G.layers,mk=v=>v==null?'–':v>=85?'✓':v>=60?'!':'✕';
+  const l=[];
+  l.push('【英语语法全量诊断 · 成绩单】'+new Date().toLocaleString('zh-CN'));
+  l.push('总分 '+G.pct+'/100（'+G.score+'/'+G.max+' 点）｜ 已完成 '+BANK.filter(answered).length+'/81 题');
+  l.push('分层：识别 '+L[0].v+'% ｜ 应用 '+L[1].v+'% ｜ 产出 '+L[2].v+'%');
+  l.push('词法 '+G.grpAvg['词法']+'% ｜ 动词 '+G.grpAvg['动词']+'% ｜ 句法 '+G.grpAvg['句法']+'% ｜ 标点规范扣分 −'+normPen());
+  l.push('错因：'+Object.entries(G.em).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>ERRS[k]+' '+v).join(' ｜ '));
+  l.push('');
+  l.push('— 27 篇 × 3 层（识别 / 应用 / 产出）—');
+  G.mx.forEach((o,i)=>{l.push(String(i+1).padStart(2,'0')+' '+PARTS[o.p].n+'：'+mk(o.v[0])+' '+mk(o.v[1])+' '+mk(o.v[2])+'  → 综合 '+(o.avg==null?'–':o.avg+'%'));});
+  l.push('');
+  l.push('— 错题原文 —');
+  G.R.filter(r=>r.pct<100).forEach(r=>{
+    const q=BANK.find(x=>x.id===r.id&&x.day===r.day);
+    const mine=q.type==='mc'?(r.a!=null?'ABCD'[r.a]:'未答')
+      :q.type==='seg'?((r.a!=null?'第'+(r.a+1)+'段':'未选')+(r.f?' → '+r.f:'')):(r.a||'未答');
+    l.push('D'+r.day+' '+String(q.no).padStart(2,'0')+' '+PARTS[q.id].n+' ['+ERRS[q.err]+'] '+r.got+'/'+r.max);
+    if(q.type==='mc')l.push('   我选：'+mine+' ｜ 正确：'+'ABCD'[q.ans]+'. '+q.opts[q.ans]);
+    else{l.push('   题面：'+qText(q).slice(0,130));l.push('   我写：'+mine);l.push('   参考：'+q.ref);}
+  });
+  return l.join('\n');
+}
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s)));
+function pack(){
+  const o={v:2,t:new Date().toISOString().slice(0,16),a:{}};
+  BANK.forEach(q=>{const k=K(q),a=state.ans[k];
+    if(q.type==='mc'){if(a!=null)o.a[k]=a;}else if(a)o.a[k]=a;
+    if(q.type==='seg'&&state.ans[KF(q)])o.a[KF(q)]=state.ans[KF(q)];});
+  return b64e(JSON.stringify(o));
+}
+function unpack(code){
+  const o=JSON.parse(b64d(code.trim().replace(/\s+/g,'')));
+  if(!o||!o.a)throw new Error('bad');
+  Object.assign(state.ans,o.a);save();
+}
+function showCode(txt,title){
+  $('#modal').innerHTML=`<h3>${title}</h3>
+    <p style="font-size:13px;color:var(--tx2)">复制后粘给我即可；粘到另一台设备的同一位置，就能接着做。</p>
+    <textarea id="codeArea" readonly>${esc(txt)}</textarea>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn pri" id="mCopy">复制</button>
+      <button class="btn" id="mImport">导入这段</button>
+      <button class="btn" id="mDl">下载为文件</button>
+      <button class="btn" id="mClose">关闭</button></div>`;
+  $('#mask').classList.add('on');
+  $('#mCopy').onclick=()=>{const a=$('#codeArea');a.select();navigator.clipboard.writeText(txt).then(()=>toast('已复制')).catch(()=>{try{document.execCommand('copy');toast('已复制');}catch(e){toast('请长按全选复制');}});};
+  $('#mDl').onclick=()=>{const b=new Blob([txt],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='语法诊断_数据.txt';a.click();};
+  $('#mImport').onclick=()=>{try{unpack(txt);$('#mask').classList.remove('on');render();toast('已导入，进度接上了');}catch(e){toast('这段不是有效进度码');}};
+  $('#mClose').onclick=()=>$('#mask').classList.remove('on');
+}
+function importDialog(){
+  $('#modal').innerHTML=`<h3>进度码 · 换设备继续做</h3>
+    <p style="font-size:13px;color:var(--tx2)">在这台设备上生成一段码 → 粘到另一台设备的这里，就能接着做。导入会<b>覆盖</b>当前设备的作答。</p>
+    <textarea id="imp" placeholder="把进度码粘到这里..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn pri" id="mDo">导入</button>
+      <button class="btn" id="mExp">生成当前进度码</button>
+      <button class="btn" id="mClose">关闭</button></div>`;
+  $('#mask').classList.add('on');
+  $('#mDo').onclick=()=>{try{unpack($('#imp').value);$('#mask').classList.remove('on');render();toast('已导入');}catch(e){toast('这段不是有效进度码');}};
+  $('#mExp').onclick=()=>showCode(pack(),'当前进度码');
+  $('#mClose').onclick=()=>$('#mask').classList.remove('on');
+}
+
+/* ===== 计时 / 主题 / 说明 / 启动 ===== */
+let tOn=false,tSec=0,tId=null;
+const SUG={1:12*60,2:25*60,3:35*60};
+const fmt=s=>String(Math.max(Math.floor(s/60),0)).padStart(2,'0')+':'+String(Math.max(s%60,0)).padStart(2,'0');
+function win(){tSec=SUG[cur]||720;$('#timer').textContent=fmt(tSec);$('#timer').classList.remove('warn');}
+$('#btnTimer').onclick=()=>{if(tOn){clearInterval(tId);tOn=false;$('#btnTimer').classList.remove('on');}
+  else{if(tSec<=0)win();tId=setInterval(()=>{tSec--;$('#timer').textContent=fmt(tSec);$('#timer').classList.toggle('warn',tSec<=120);
+    if(tSec<=0){clearInterval(tId);tOn=false;toast('建议时间到，先看结果更要紧');}},1000);tOn=true;$('#btnTimer').classList.add('on');}};
+$('#btnTheme').onclick=()=>{const h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';
+  h.setAttribute('data-theme',n);$('#btnTheme').textContent=n==='light'?'深色':'浅色';localStorage.setItem('gd_theme',n);};
+(function(){const t=localStorage.getItem('gd_theme')||'dark';document.documentElement.setAttribute('data-theme',t);
+  $('#btnTheme').textContent=t==='light'?'深色':'浅色';})();
+$('#btnData').onclick=importDialog;
+$('#btnSubmit').onclick=()=>{const un=BANK.filter(q=>!answered(q));
+  $('#modal').innerHTML=un.length?`<h3>还有 ${un.length} 题没作答</h3>
+      <p style="font-size:13.5px;color:var(--tx2)">未作答：${un.map(q=>'D'+q.day+'-'+String(q.no).padStart(2,'0')).join('、')}</p>
+      <p style="font-size:13.5px;color:var(--tx2)">诊断卷的价值在于<b>真实暴露问题</b>——不确定也写一个答案，蒙的痕迹本身就是信息。也可以先看部分报告，之后接着补。</p>
+      <div style="display:flex;gap:8px;margin-top:16px"><button class="btn pri" id="mGo">回去补完</button><button class="btn" id="mSure">先看报告</button></div>`
+    :`<h3>生成诊断报告？</h3><p style="font-size:13.5px;color:var(--tx2)">会生成 27×3 全景矩阵、分层能力、错因分布与逐题精讲。报告页有「复制成绩单」按钮，复制后发我即可。</p>
+      <div style="display:flex;gap:8px;margin-top:16px"><button class="btn pri" id="mSure">生成报告</button><button class="btn" id="mGo">再检查一遍</button></div>`;
+  $('#mask').classList.add('on');
+  $('#mGo').onclick=()=>$('#mask').classList.remove('on');
+  $('#mSure').onclick=()=>{$('#mask').classList.remove('on');state.submitted=true;save();cur=0;render();window.scrollTo({top:0,behavior:'smooth'});};};
+$('#btnHelp').onclick=()=>{
+  $('#modal').innerHTML=`<h3>说明 · 这套卷子怎么用</h3>
+    <table>
+      <tr><td>结构</td><td><b>81 题 = 27 篇 × 3 层</b>。每天 27 题，题号 01–27 固定对应 g01 冠词 … g27 英文标点——三天都完整覆盖全部 27 篇。</td></tr>
+      <tr><td>Day 1 · 识别</td><td>单选，只问"对不对"。约 12 分钟。</td></tr>
+      <tr><td>Day 2 · 应用</td><td>点出错误的那一段，再写出正确形式。约 25 分钟。</td></tr>
+      <tr><td>Day 3 · 产出</td><td>中译英 / 按要求造句，写出完整句子。约 35 分钟，<b>权重最高</b>。</td></tr>
+      <tr><td>为什么三层</td><td>同一篇目被三种难度各采样一次 → 既算掌握度，也看出"认得但用不出"的落差。这是本卷和上一版最大的区别。</td></tr>
+      <tr><td>作答</td><td>单选点选项；填空/造句直接在框里打字。底部题号条可跳任意题，橙色点 = 已标记 Review。</td></tr>
+      <tr><td>拼写检查</td><td><b>已关闭</b>。真实雅思机考没有拼写检查、没有自动纠错、没有语法提示——写错就是错。</td></tr>
+      <tr><td>数据回传</td><td>报告页点「复制成绩单」→ 直接粘给我。换设备继续做用右上角「进度码」。</td></tr>
+      <tr><td>保存</td><td>每次作答自动存本机，关掉浏览器再打开进度还在。</td></tr>
+    </table><div style="margin-top:16px"><button class="btn pri" id="mOk">知道了</button></div>`;
+  $('#mask').classList.add('on');$('#mOk').onclick=()=>$('#mask').classList.remove('on');};
+$('#mask').onclick=e=>{if(e.target.id==='mask')$('#mask').classList.remove('on');};
+function toast(m){const d=document.createElement('div');d.textContent=m;
+  d.style.cssText='position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);color:var(--tx);padding:10px 18px;border-radius:11px;z-index:500;font-size:13px;box-shadow:var(--shadow);max-width:90vw;text-align:center';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),2400);}
+
+cur=state.lastDay===0?0:(state.lastDay||1);qi=state.qi||0;
+if(state.submitted)cur=state.lastDay===0?0:cur;
+win();initHL();render();
+</script>
+</body>
+</html>
